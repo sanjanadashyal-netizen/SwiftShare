@@ -218,17 +218,16 @@ sendBtn.addEventListener("click", async () => {
 
 codeInput.addEventListener("input", () => {
     codeInput.value = codeInput.value
-        .replace(/[^a-f0-9]/gi, "")
-        .slice(0, 32)
-        .toLowerCase();
+        .replace(/[^0-9]/g, "")
+        .slice(0, 6);
     receiveResult.classList.add("hidden");
 });
 
 receiveBtn.addEventListener("click", async () => {
     const code = codeInput.value.trim();
 
-    if (!/^[a-f0-9]{32}$/.test(code)) {
-        showToast("Enter a valid 32-character sharing token.");
+    if (!/^[0-9]{6}$/.test(code)) {
+        showToast("Enter a valid 6-digit sharing code.");
         return;
     }
 
@@ -270,8 +269,8 @@ receiveBtn.addEventListener("click", async () => {
 downloadBtn.addEventListener("click", async () => {
     const code = codeInput.value.trim();
 
-    if (!/^[a-f0-9]{32}$/.test(code)) {
-        showToast("Please enter the sharing token again.");
+    if (!/^[0-9]{6}$/.test(code)) {
+        showToast("Please enter the 6-digit sharing code again.");
         return;
     }
 

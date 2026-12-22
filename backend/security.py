@@ -3,16 +3,16 @@ import re
 import secrets
 import time
 
-TOKEN_LENGTH = 32
+CODE_LENGTH = 6
 SESSION_LIFETIME = 15 * 60
 
 
 def generate_code():
-    return secrets.token_hex(TOKEN_LENGTH // 2)
+    return f"{secrets.randbelow(10 ** CODE_LENGTH):0{CODE_LENGTH}d}"
 
 
 def is_valid_code(code):
-    return re.fullmatch(r"[a-f0-9]{32}", code) is not None
+    return re.fullmatch(rf"[0-9]{{{CODE_LENGTH}}}", code) is not None
 
 
 def get_expiry():

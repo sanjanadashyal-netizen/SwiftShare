@@ -39,15 +39,28 @@ class SecurityControlsTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         return response.json()["code"]
 
-    def test_created_tokens_are_unpredictable_format_and_legacy_codes_are_rejected(self):
-        token = self.create_transfer()
-        self.assertRegex(token, re.compile(r"^[a-f0-9]{32}$"))
+    def test_created_codes_are_six_digits_and_legacy_tokens_are_rejected(self):
+        code = self.create_transfer()
+        self.assertRegex(code, re.compile(r"^[0-9]{6}$"))
 
+        for invalid_code in ("12345", "1234567", "abc123", "a" * 32):
+            with self.subTest(code=invalid_code):
+                response = self.client.get(
+                    "/api/transfers/lookup",
+                    headers={"X-Transfer-Token": invalid_code}
+                )
+                self.assertEqual(response.status_code, 404)
+
+    def test_generated_codes_preserve_leading_zeroes(self):
+        with patch.object(main, "generate_code", return_value="000042"):
+            code = self.create_transfer()
+
+        self.assertEqual(code, "000042")
         response = self.client.get(
             "/api/transfers/lookup",
-            headers={"X-Transfer-Token": "123456"}
+            headers={"X-Transfer-Token": code}
         )
-        self.assertEqual(response.status_code, 404)
+        self.assertEqual(response.status_code, 200)
 
     def test_allowlisted_upload_uses_token_header_and_downloads_as_attachment(self):
         token = self.create_transfer()
@@ -90,7 +103,7 @@ class SecurityControlsTests(unittest.TestCase):
     def test_rejects_invalid_upload_token_before_parsing_body(self):
         response = self.client.post(
             "/api/transfers/upload",
-            headers={"X-Transfer-Token": "123456"},
+            headers={"X-Transfer-Token": "not-a-code"},
             content=b"not a multipart body"
         )
         self.assertEqual(response.status_code, 404)

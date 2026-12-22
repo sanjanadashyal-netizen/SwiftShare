@@ -26,9 +26,9 @@ EXPIRED_CLEANUP_INTERVAL = 5 * 60
 FRONTEND_DIR = Path(__file__).resolve().parent.parent / "frontend"
 RATE_LIMITS = {
     "/api/transfers/create": 10,
-    "/api/transfers/lookup": 60,
+    "/api/transfers/lookup": 10,
     "/api/transfers/upload": 10,
-    "/api/transfers/download": 30,
+    "/api/transfers/download": 10,
 }
 LOGGER = logging.getLogger(__name__)
 

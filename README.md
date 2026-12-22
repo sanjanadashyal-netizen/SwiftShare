@@ -1,6 +1,6 @@
 # SwiftShare
 
-SwiftShare is a web app for sharing files between devices using temporary transfer codes.
+SwiftShare is a web app for sharing files between devices using temporary six-digit transfer codes.
 
 ## Run locally
 
