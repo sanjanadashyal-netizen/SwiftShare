@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1020">
+    <title>SwiftShare — Share Files Instantly</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="/" class="logo">
+            <span class="logo-icon">S</span>
+            SwiftShare
+        </a>
+
+        <div class="nav-right">
+            <span class="secure-label">🔒 Private & Secure</span>
+        </div>
+    </header>
+
+    <main class="main-container">
+
+        <section class="hero">
+            <div class="hero-badge">⚡ SIMPLE. FAST. WIRELESS.</div>
+            <h1>Share files.<br><span>Without limits.</span></h1>
+            <p>Transfer files between your devices instantly.<br>
+               No accounts. No complicated setup.</p>
+        </section>
+
+        <section class="transfer-grid">
+
+            <!-- SEND FILE -->
+            <div class="transfer-card">
+                <div class="card-icon send-icon">↑</div>
+                <h2>Send Files</h2>
+                <p class="card-description">
+                    Upload a file and generate a sharing code.
+                </p>
+
+                <div class="drop-zone" id="dropZone">
+                    <div class="upload-icon">☁</div>
+                    <h3>Drop your file here</h3>
+                    <p>or click to browse your device</p>
+                    <input
+                        type="file"
+                        id="fileInput"
+                        accept=".png,.jpg,.jpeg,.gif,.webp,.pdf,.txt,.docx,.xlsx,.pptx,.mp3,.wav,.mp4,.webm,.zip,.7z,.tar,.gz"
+                        hidden
+                    >
+                    <button class="browse-btn" id="browseBtn" type="button">
+                        Choose File
+                    </button>
+                    <p class="file-info" id="selectedFile">
+                        Maximum file size: 2 GB. Allowed: images, documents,
+                        audio/video, archives.
+                    </p>
+                </div>
+
+                <button class="primary-btn" id="sendBtn" disabled>
+                    Generate Code & Upload
+                </button>
+
+                <div class="result-box hidden" id="sendResult">
+                    <p>Your sharing code</p>
+                    <div class="code-display" id="shareCode">------</div>
+
+                    <button class="copy-code-btn" id="copyCodeBtn" type="button">
+                        📋 Copy Code
+                    </button>
+
+                    <div class="qr-container">
+                        <p>Or scan to receive your file</p>
+                        <div id="qrCode"></div>
+                    </div>
+
+                    <p id="sendStatus"></p>
+                </div>
+            </div>
+
+            <!-- RECEIVE FILE -->
+            <div class="transfer-card">
+                <div class="card-icon receive-icon">↓</div>
+                <h2>Receive Files</h2>
+                <p class="card-description">
+                    Enter the sharing token to access your file.
+                </p>
+
+                <div class="receive-area">
+                    <label for="codeInput">32-character sharing token</label>
+                    <input
+                        type="text"
+                        id="codeInput"
+                        class="code-input"
+                        placeholder="Paste sharing token"
+                        maxlength="32"
+                        inputmode="text"
+                        autocomplete="off"
+                    >
+
+                    <button class="primary-btn" id="receiveBtn">
+                        Find File
+                    </button>
+
+                    <div class="result-box hidden" id="receiveResult">
+                        <div class="file-preview">📄</div>
+                        <h3 id="receivedFilename">File name</h3>
+                        <p id="receivedFilesize"></p>
+                        <button class="download-btn" id="downloadBtn">
+                            ↓ Download File
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="features">
+            <div>
+                <span>⚡</span>
+                <h3>Fast Transfers</h3>
+                <p>Simple device-to-device sharing.</p>
+            </div>
+            <div>
+                <span>🔐</span>
+                <h3>Code Protected</h3>
+                <p>Share files using a temporary code.</p>
+            </div>
+            <div>
+                <span>🌐</span>
+                <h3>Cross Device</h3>
+                <p>Access SwiftShare from your browser.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 SwiftShare. Share smarter.</p>
+    </footer>
+
+    <div class="toast" id="toast"></div>
+
+    <script
+        src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"
+        integrity="sha384-3zSEDfvllQohrq0PHL1fOXJuC/jSOO34H46t6UQfobFOmxE5BpjjaIJY5F2/bMnU"
+        crossorigin="anonymous"
+    ></script>
+    <script src="script.js"></script>
+</body>
+</html>
